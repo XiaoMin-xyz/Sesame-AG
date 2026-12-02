@@ -2,12 +2,6 @@ name: Release Build
 run-name: Release Build - ${{ github.ref_name }}
 
 on:
-  workflow_dispatch:
-    inputs:
-      tag_name:
-        description: 'Release Tag (e.g., 123-1.0.0)'
-        required: true
-        type: string
   push:
     tags:
       - "[0-9]*-*"
@@ -29,7 +23,7 @@ env:
   RELEASE_TAG_RAW: ${{ github.ref_name }}
   TARGET_SOURCE_BRANCH: dev
   TARGET_MODULE_REPO: Xposed-Modules-Repo/io.github.aoguai.sesameag
-  PUBLISH_TO_XPOSED_REPO: "true"
+  PUBLISH_TO_XPOSED_REPO: "false"
 
 concurrency:
   group: release-${{ github.ref_name }}
@@ -689,4 +683,3 @@ jobs:
             echo
             echo "- 原因: ${{ needs.preflight.outputs.reason }}"
           } >> "$GITHUB_STEP_SUMMARY"
-workflow_dispatch
