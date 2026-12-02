@@ -2,7 +2,12 @@ name: Release Build
 run-name: Release Build - ${{ github.ref_name }}
 
 on:
-workflow_dispatch:
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Release Tag (e.g., 123-1.0.0)'
+        required: true
+        type: string
   push:
     tags:
       - "[0-9]*-*"
